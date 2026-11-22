@@ -1,0 +1,28 @@
+//! Second method
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main(){
+    string s = "aNkitTY676";
+    int n, up = 0, lo = 0, d = 0;
+    n = s.length();
+
+    for (int i = 0; i < n; i++)
+    {
+        if (isupper(s[i]))
+        {
+            up++;
+        }
+        else if (islower(s[i]))
+        {
+            lo++;
+        }
+        else if (isdigit(s[i]))
+        {
+            d++;
+        }
+    }
+    cout << up << " " << lo << " " << d << endl;
+    return 0;
+}
