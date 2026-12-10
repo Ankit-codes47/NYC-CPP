@@ -7,6 +7,11 @@ public: // Data members | Attribute | Fields
     string name;
     int age;
 
+    Form()
+    { // Constructor
+        cout << "Hello, Hii!" << endl;
+    }
+
     void initialize(string n, int a)
     {
         name = n;
