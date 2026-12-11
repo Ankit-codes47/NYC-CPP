@@ -7,10 +7,15 @@ public: // Data members | Attribute | Fields
     string name;
     int age;
 
-    Form(string n, int a)
-    { // Constructor
-        name = n;
-        age = a;
+    Form()
+    { // non-paramaterised | default constructor
+        cout << "Hello" << endl;
+    }
+
+    Form(string name, int age) // paramaterised
+    {                     // Constructor
+        this->name = name;
+        this->age = age;
     }
 
     void display()
@@ -28,6 +33,10 @@ int main()
     //! Object - 2
     Form s2("polu", 22);
     s2.display();
+
+    //! Object - 3
+    Form s3;
+    s3.display();
 
     return 0;
 }
