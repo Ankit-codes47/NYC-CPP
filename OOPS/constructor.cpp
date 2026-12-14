@@ -7,10 +7,10 @@ public: // Data members | Attribute | Fields
     string name;
     int age;
 
-    Form()
-    { // non-paramaterised | default constructor
-        cout << "Hello" << endl;
-    }
+    // Form()
+    // { // non-paramaterised | default constructor
+    //     cout << "Hello" << endl;
+    // }
 
     Form(string name, int age) // paramaterised
     {                     // Constructor
@@ -18,11 +18,14 @@ public: // Data members | Attribute | Fields
         this->age = age;
     }
 
-    void display()
+    void display();
+};
+
+//! :: -> Scope Resolution operator
+void Form :: display()
     {
         cout << "name : " << name << " and Age = " << age << endl;
     }
-};
 
 int main()
 {
@@ -35,8 +38,14 @@ int main()
     s2.display();
 
     //! Object - 3
-    Form s3;
-    s3.display();
+    // Form s3;
+    // s3.display();
+
+    //! Object - 4
+    Form s4(s2); //copy constructor
+    s4.age = 32;
+    // Form s4 = s2;
+    s4.display();
 
     return 0;
 }
