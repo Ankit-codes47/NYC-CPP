@@ -12,20 +12,23 @@ public: // Data members | Attribute | Fields
     //     cout << "Hello" << endl;
     // }
 
-    Form(string name, int age) // paramaterised
-    {                     // Constructor
-        this->name = name;
-        this->age = age;
+    Form(string name, int age) : name(name), age(age){
+    }
+
+    Form(const Form &other) // paramaterised
+    {                              // Constructor
+        this->name = other.name;
+        this->age = other.age;
     }
 
     void display();
 };
 
 //! :: -> Scope Resolution operator
-void Form :: display()
-    {
-        cout << "name : " << name << " and Age = " << age << endl;
-    }
+void Form::display()
+{
+    cout << "name : " << name << " and Age = " << age << endl;
+}
 
 int main()
 {
@@ -42,7 +45,7 @@ int main()
     // s3.display();
 
     //! Object - 4
-    Form s4(s2); //copy constructor
+    Form s4(s2); // copy constructor
     s4.age = 32;
     // Form s4 = s2;
     s4.display();
