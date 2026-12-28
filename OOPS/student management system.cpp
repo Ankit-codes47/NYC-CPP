@@ -1,4 +1,6 @@
 #include <iostream>
+#include <string>
+
 using namespace std;
 
 class Form
@@ -13,6 +15,12 @@ public:
 
     Form()
         : name(""), age(0), phoneNumber("")
+    {
+        count++;
+    }
+
+    Form()
+        : name(""), age(0)
     {
         count++;
     }
@@ -47,7 +55,7 @@ int main()
 
     for (int i = 0; i < n; i++)
     {
-        cout << "Enter details for" << (i + 1) << " students: " << endl;
+        cout << "Enter details for " << (i + 1) << " students: " << endl;
 
         cout << "Enter Name : ";
         cin >> student[i].name;
@@ -55,9 +63,18 @@ int main()
         cout << "Enter Age : ";
         cin >> student[i].age;
 
-        cout << "Enter Phone Number : ";
+        cout << "Enter Phone Number : " << endl;
         cin >> student[i].phoneNumber;
     }
+
+    cout << "------ Students Details ------" << endl;
+
+    for (int i = 0; i < n; i++)
+    {
+        student[i].display();
+    }
+
+    cout << endl;
 
     Form::showCount();
 
